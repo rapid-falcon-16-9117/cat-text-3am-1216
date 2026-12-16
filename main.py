@@ -15,6 +15,7 @@ TEXT_FROM_THE_CAT = (
 
 
 def output_path() -> Path:
+    """Resolve where entry.txt belongs for this run."""
     configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
     directory = Path(configured) if configured else Path("/output")
     return directory / "entry.txt"
@@ -47,5 +48,5 @@ def main() -> None:
     print(f"wrote {written} ({len(TEXT_FROM_THE_CAT)} characters)")
 
 
-if __name="__main__":
+if __name__ == "__main__":
     main()
